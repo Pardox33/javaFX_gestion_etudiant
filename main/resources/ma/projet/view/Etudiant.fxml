@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+          prefHeight="395.0" prefWidth="620.0"
+          fx:controller="ma.projet.controller.ControllerEtudiant"
+          xmlns:fx="http://javafx.com/fxml/1"
+          xmlns="http://javafx.com/javafx/21">
+
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="128.79998779296875" minWidth="10.0" prefWidth="118.19998168945312" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="343.0000244140625"  minWidth="10.0" prefWidth="323.8000122070313" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="202.2000305175781"  minWidth="10.0" prefWidth="38.39999999999998" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="223.7999938964843"  minWidth="10.0" prefWidth="27.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="223.7999938964843"  minWidth="7.999975585937477" prefWidth="34.200000000000045" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="235.9999877929688"  minWidth="0.0"  prefWidth="68.39999999999998" />
+  </columnConstraints>
+
+  <rowConstraints>
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+
+  <children>
+      <!-- Labels -->
+      <Label prefHeight="18.0" prefWidth="188.0"
+             text="Information Etudiant" textAlignment="CENTER" />
+      <Label text="Nom: "     GridPane.rowIndex="1" />
+      <Label text="Prenom: "  GridPane.rowIndex="2" />
+      <Label text="Sexe: "    GridPane.columnIndex="2" GridPane.rowIndex="1" />
+      <Label text="Filiere: " GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+      <!-- Champs de saisie -->
+      <TextField fx:id="nom"    prefHeight="26.0" prefWidth="267.0"
+                 GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <TextField fx:id="prenom"
+                 GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+      <!-- Boutons radio Sexe -->
+      <RadioButton fx:id="female" mnemonicParsing="false"
+                   prefHeight="18.0" prefWidth="36.0" text="F"
+                   GridPane.columnIndex="3" GridPane.rowIndex="1" />
+      <RadioButton fx:id="male" mnemonicParsing="false" text="M"
+                   GridPane.columnIndex="4" GridPane.rowIndex="1" />
+
+      <!-- ComboBox Filière -->
+      <ComboBox fx:id="fili" prefWidth="150.0"
+                GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+      <!-- Boutons actions -->
+      <Button fx:id="ajout"  mnemonicParsing="false" text="Add"
+              onAction="#handleAjouter"
+              GridPane.columnIndex="5" GridPane.rowIndex="0" />
+      <Button fx:id="supp"   mnemonicParsing="false" text="Delete"
+              onAction="#handleSupprimer"
+              GridPane.columnIndex="5" GridPane.rowIndex="1" />
+      <Button fx:id="modif"  mnemonicParsing="false" text="Modify"
+              onAction="#handleModifier"
+              GridPane.columnIndex="5" GridPane.rowIndex="2" />
+
+      <!-- Liste -->
+      <Label text="Liste des étudiants" GridPane.rowIndex="3" />
+
+      <!-- TableView -->
+      <TableView fx:id="tableView" prefHeight="120.0" prefWidth="500.0"
+                 GridPane.columnIndex="0" GridPane.columnSpan="6"
+                 GridPane.rowIndex="4">
+        <columns>
+          <TableColumn fx:id="id"       prefWidth="60"  text="ID" />
+          <TableColumn fx:id="nomL"     prefWidth="120" text="Nom" />
+          <TableColumn fx:id="prenomL"  prefWidth="120" text="Prenom" />
+          <TableColumn fx:id="sexeL"    prefWidth="80"  text="Sexe" />
+          <TableColumn fx:id="filiereL" prefWidth="100" text="Filiere" />
+        </columns>
+      </TableView>
+
+  </children>
+</GridPane>
